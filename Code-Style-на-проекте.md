@@ -1,5 +1,5 @@
 **Требования:**
-1. Все публичные методы, поля, перечисления, классы должны иметь комментарий, допускается оставлять один комментарий для Set/Get методов. Пример:
+1. Все публичные методы, поля, перечисления, а также классы должны иметь комментарий, допускается оставлять один комментарий для Set/Get методов. Пример:
 ```cpp
 #pragma once
 #include "IWindow.h"
@@ -46,6 +46,31 @@ class Window: public IWindow
     int m_number;
     int m_width;
     int m_height;
+}
+```
+8. Использовать константы вместо магических чисел. Константы пишутся заглавными буквами в SNAKE_CASE стиле. Обычно, константы выносят в безымянный namespace. Пример:
+```cpp
+#pragma once
+#include "IWindow.h"
+
+namespace
+{
+    const int DEFAULT_WINDOW_WIDTH = 640;
+    const int DEFAULT_WINDOW_HEIGHT = 480;
+}
+
+// Класс, предоставляющий функционал работы с окном
+class Window: public IWindow
+{
+    int  m_width;
+    int  m_height;
+
+public:
+    Window()
+    {
+        m_width = DEFAULT_WINDOW_WIDTH;
+        m_height = DEFAULT_WINDOW_HEIGHT;
+    }
 }
 ```
 
