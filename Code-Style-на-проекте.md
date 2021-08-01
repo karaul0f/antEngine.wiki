@@ -17,8 +17,9 @@ public:
     // Активно ли окно?
     bool IsActive();
 
-    // Установить размеры окна
+    // Установить/получить размеры окна
     void SetSize(int width, int height);
+    size GetSize();
 }
 ```
 2. Название private и protected переменных класса должно начинаться с приставки "m_" и далее название переменной в camelCase стиле. Например, `m_myTestVariable`.
